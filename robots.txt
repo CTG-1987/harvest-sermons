@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://reformedsermonarchive.org/harvest-sermons/sitemap.xml

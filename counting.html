@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Visit counting — Alliance of Reformed Churches — Harvest Network Sermons</title>
+<style>body{margin:0;background:#f4f1ec;color:#222;font:18px/1.5 -apple-system,system-ui,Helvetica,Arial,sans-serif}main{max-width:560px;margin:0 auto;padding:24px 18px 48px}h1{font-size:1.5rem;margin:.2em 0 .6em}#st{border-radius:14px;padding:18px;font-size:1.25rem;font-weight:700;color:#fff;background:#555;margin:0 0 22px}#st.off{background:#7f1d1d}#st.on{background:#14532d}button{display:block;width:100%;box-sizing:border-box;min-height:64px;margin:0 0 14px;border:0;border-radius:14px;font:700 1.2rem -apple-system,system-ui,sans-serif;color:#fff;background:#2b4a7a;cursor:pointer}button.b2{background:#555}p.n{font-size:.95rem;color:#555}a{color:#2b4a7a}</style>
+</head>
+<body>
+<main>
+<h1>Visit counting on this browser</h1>
+<p id="st" role="status">Checking…</p>
+<button id="b1" type="button">Don’t count my visits</button>
+<button id="b2" class="b2" type="button">Count my visits</button>
+<p class="n">This site counts visits with GoatCounter (no cookies). The setting is saved in this browser only and covers all the ARC network sermon sites (Harvest, Catalyst and the others), because they share the address reformedsermonarchive.org. This page itself is never counted.</p>
+<p class="n"><a href="./">← Back to the sermon archive</a></p>
+</main>
+<footer style="color:#6f665c;font-size:.82rem;text-align:center;padding:10px 20px 30px"><a class="corr" href="correction.html" rel="nofollow">Send a correction</a> · <a class="sugg" href="suggest.html" rel="nofollow">Suggest a feature</a> · <a class="rem" href="remove.html" rel="nofollow">Request removal</a> · <a class="howto" href="https://reformedsermonarchive.org/how-to.html">How to use this site</a></footer>
+<script>var st=document.getElementById('st');function ls(f){try{return f()}catch(e){return null}}function paint(){var v=ls(function(){return localStorage.getItem('skipgc')});if(v===null&&!ls(function(){localStorage.setItem('gcprobe','1');localStorage.removeItem('gcprobe');return 1})){st.className='';st.textContent='This browser will not save the setting (private browsing?).';return}if(v==='t'){st.className='off';st.textContent='Your visits are NOT counted on this browser.'}else{st.className='on';st.textContent='Your visits ARE counted on this browser.'}}document.getElementById('b1').onclick=function(){ls(function(){localStorage.setItem('skipgc','t')});paint()};document.getElementById('b2').onclick=function(){ls(function(){localStorage.removeItem('skipgc')});paint()};paint();</script>
+</body>
+</html>

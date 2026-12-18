@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Suggest a feature — Alliance of Reformed Churches — Harvest Network Sermons</title>
+<style>body{margin:0;background:#faf7f2;color:#2b2620;font:18px/1.55 -apple-system,system-ui,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}main{max-width:600px;margin:0 auto;padding:22px 18px 48px}h1{font-size:1.6rem;margin:.2em 0 .5em}p{margin:.6em 0}.subj{background:#f3e7d6;border-radius:12px;padding:10px 14px;font-size:.98rem}.addr{display:block;box-sizing:border-box;width:100%;padding:14px;margin:14px 0 10px;border:2px solid #8a5a2b;border-radius:12px;background:#fffdf9;font:600 1.05rem/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;-webkit-user-select:all;user-select:all}button{display:block;width:100%;box-sizing:border-box;min-height:56px;border:0;border-radius:12px;font:700 1.15rem -apple-system,system-ui,sans-serif;color:#fff;background:#2b4a7a;cursor:pointer}#msg{min-height:1.5em;font-weight:600}a{color:#7a4a1e}</style>
+</head>
+<body>
+<main>
+<h1>Suggest a feature</h1>
+<p>Have an idea that would make this sermon archive more useful? Copy this address and send it from the email you already use (Gmail, Outlook, your phone’s mail app, or any other):</p>
+<code class="addr" id="addr">suggestions@reformedsermonarchive.org</code>
+<button id="copy" type="button">Copy address</button>
+<p id="msg" role="status"></p>
+<p class="subj">Please put <b>Feature suggestion</b> in the subject line.</p>
+<p>In your email, describe the feature and how you would use it.</p>
+<p><a href="./">← Back to the sermon archive</a></p>
+</main>
+<footer style="color:#6f665c;font-size:.82rem;text-align:center;padding:10px 20px 30px"><a class="corr" href="correction.html" rel="nofollow">Send a correction</a> · <a class="sugg" href="suggest.html" rel="nofollow">Suggest a feature</a> · <a class="rem" href="remove.html" rel="nofollow">Request removal</a> · <a class="howto" href="https://reformedsermonarchive.org/how-to.html">How to use this site</a></footer>
+<script>(function(){var A="suggestions@reformedsermonarchive.org";var btn=document.getElementById('copy'),msg=document.getElementById('msg');function sel(){try{var r=document.createRange();r.selectNodeContents(document.getElementById('addr'));var s=getSelection();s.removeAllRanges();s.addRange(r);return document.execCommand('copy')}catch(e){return false}}function done(ok){msg.textContent=ok?'Copied.':'The address is selected; copy it with your browser or keyboard.'}btn.onclick=function(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(A).then(function(){done(true)},function(){done(sel())})}else{done(sel())}};})();</script>
+<!--plinks--><script src="preacher-links.js" defer></script>
+</body>
+</html>

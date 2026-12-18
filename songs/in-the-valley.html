@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>In The Valley — Alliance of Reformed Churches — Harvest Network Sermons</title>
+<style>
+:root{--bg:#faf7f2;--card:#fffdf9;--ink:#2b2620;--muted:#6f665c;--line:#e6dccf;--accent:#8a5a2b;--soft:#f3e7d6;--link:#7a4a1e}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--link)}
+header.site{background:linear-gradient(135deg,#5b3a1e,#8a5a2b 60%,#a8703a);color:#fff;padding:24px 20px 20px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}header.site .wrap{padding:0}
+.eyebrow{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin:0 0 6px}
+h1{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-weight:600;font-size:clamp(1.4rem,3.2vw,2.1rem);margin:0 0 8px;line-height:1.2}
+header.site a{color:#fff}.back{display:inline-block;margin-top:6px;padding:8px 0;font-size:.95rem}
+.stats{font-size:.92rem;opacity:.95}
+main{padding:18px 0 40px}h2{font-family:Georgia,serif;font-size:1.2rem;margin:20px 0 10px;color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.ctl label{font-size:.92rem;display:flex;align-items:center;gap:8px;min-height:44px;min-width:0;max-width:100%}
+.ctl select{flex:1;min-width:0;width:100%}
+.ctl input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+select{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);min-height:44px;max-width:100%}
+.grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+.grid.ch{grid-template-columns:repeat(auto-fill,minmax(58px,1fr))}
+.grid.ch .wide{grid-column:span 2}
+.pb{font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;padding:6px 4px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);text-align:center;line-height:1.2}
+.pb .pl{font-size:.92rem;font-weight:600}.pb .pn{font-size:.74rem;color:var(--muted)}
+.pb:disabled{opacity:.38;cursor:default}
+.pb.on{background:var(--accent);border-color:var(--accent);color:#fff}.pb.on .pn{color:#fff}
+.pb.wide{width:100%}#oth .pb{max-width:340px;flex-direction:row;gap:8px}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #d9a05b;outline-offset:2px}
+.sub{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 8px}
+.rtop{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:.84rem;color:var(--muted)}.rd{font-variant-numeric:tabular-nums}
+.rt{font-weight:600;margin:2px 0;overflow-wrap:anywhere}.rm{font-size:.88rem;color:var(--muted);overflow-wrap:anywhere}
+.hint{color:var(--muted);font-size:.92rem}
+.det{margin-left:8px;font-size:.78rem;font-weight:600;white-space:nowrap}
+button.more{font:inherit;cursor:pointer;width:100%;min-height:48px;border-radius:10px;border:1px solid var(--accent);background:#fff;color:var(--accent);margin:6px 0}
+footer{color:var(--muted);font-size:.82rem;text-align:center;padding:10px 20px 30px}
+@media (max-width:700px){.wrap{padding:0 12px}.grid{grid-template-columns:repeat(3,1fr)}.grid.ch{grid-template-columns:repeat(5,1fr)}}
+
+.det{margin-left:8px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.nav a{display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;text-decoration:none;font-size:.9rem;font-weight:600;min-height:40px}
+.nav a.cur{background:#fff;color:var(--accent)}
+.plist{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.pitem{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;min-height:48px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.pitem .n{font-size:.8rem;color:var(--muted);white-space:nowrap;text-align:right}
+.pitem:hover{border-color:var(--accent)}
+.kv{color:var(--muted);font-size:.9rem;margin:3px 0}
+.kv b{color:var(--ink)}
+input.q{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;min-height:44px;width:100%;background:#fff;color:var(--ink)}
+.ev{font-size:.8rem;color:var(--muted);font-style:italic;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-left:6px}
+.links a{margin-right:14px;display:inline-block;padding:8px 0}
+table.tbl{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table.tbl th,table.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.tbl th{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+table.tbl td.num,table.tbl th.num{text-align:right;white-space:nowrap}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.rch a{color:inherit}
+details.tx{margin-top:6px}
+details.tx>summary{cursor:pointer;color:var(--link);font-weight:600;display:inline-block;min-height:32px;padding:4px 0}
+.txbody{white-space:pre-wrap;max-height:420px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:6px;font-size:.88rem;line-height:1.55;overflow-wrap:anywhere}
+.txnote{font-size:.78rem;color:var(--muted);margin-top:4px}
+.txbody a.tl{color:inherit;text-decoration:none;border-radius:3px;-webkit-tap-highlight-color:rgba(138,90,43,.18)}
+.txbody a.tl:hover,.txbody a.tl:focus-visible{background:var(--soft);text-decoration:underline dotted}
+.txbody .tsb{display:inline-block;font-size:.72rem;font-weight:700;color:var(--accent);background:var(--soft);border-radius:999px;padding:0 8px;margin-right:6px;vertical-align:1px}
+.ser{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+.ser>summary{cursor:pointer;padding:10px 12px;min-height:44px;display:flex;flex-direction:column;gap:2px}
+.ser>summary .rm{font-size:.82rem}
+.sl{margin:0;padding:4px 12px 12px 30px}
+.sl li{padding:5px 0;border-top:1px solid var(--line)}
+.sl .rd{display:inline-block;min-width:5.6rem;color:var(--muted);font-size:.8rem}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tabs .pb{flex:1 1 150px;min-height:52px}
+.grid.hd{grid-template-columns:repeat(auto-fill,minmax(54px,1fr))}
+.grid.hd .wide{grid-column:span 2}
+@media (max-width:700px){.grid.hd{grid-template-columns:repeat(5,1fr)}.plist{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<p class="eyebrow">Sermon Archive · Harvest Network</p>
+<h1>In The Valley</h1>
+<div class="stats"><span><b>1</b> service</span><span><b>1</b> church</span><span>Jan 19, 2025 – Jan 19, 2025</span></div>
+<a class="back" href="../">← Back to the sermon archive</a>
+<nav class="nav" aria-label="Archive pages"><a href="../passages.html">Bible passages</a><a href="../preachers.html">Preachers</a><a href="../churches.html">Churches</a><a href="../series.html">Series</a><a href="../confessions.html">Reformed standards</a><a href="../songs.html" class="cur" aria-current="page">Songs</a><a href="../topics.html">Topics</a><a href="../calendar.html">Calendar</a></nav>
+</div></header>
+<main class="wrap">
+<style>
+.sgx{list-style:none;margin:0;padding:0}.sgx li{padding:10px 0;border-top:1px solid var(--line,#e6dccf);overflow-wrap:anywhere}
+.sgx small{display:block;color:var(--muted,#6f665c)}.sgx .tm{display:inline-block;margin-left:8px;padding:2px 10px;border:1px solid var(--accent,#8a5a2b);border-radius:999px;font-size:.85rem;font-weight:700;text-decoration:none}
+.sgx .tm.ap{border-style:dashed}.az{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}.az a{display:inline-block;min-width:36px;min-height:36px;line-height:36px;text-align:center;border:1px solid var(--line,#e6dccf);border-radius:8px;text-decoration:none;font-weight:600}
+.sgi{columns:2 260px;column-gap:24px;list-style:none;padding:0;margin:0}.sgi li{break-inside:avoid;padding:5px 0;overflow-wrap:anywhere}.sgi small{color:var(--muted,#6f665c)}
+.sgf{margin:14px 0;padding:12px;border:1px solid var(--line,#ddd);border-radius:12px;background:var(--card,#fff)}.sgf label{display:block;font-weight:700;margin:0 0 6px}
+.sgf input{width:100%;font:inherit;font-size:16px;min-height:48px;padding:8px 12px;border:1px solid var(--line,#ccc);border-radius:10px;background:#fff}.sgf p{font-size:.85rem;color:var(--muted,#666);margin:8px 0 0}
+</style>
+<p>Every service in the archive that lists <b>In The Valley</b>, newest first. Song titles come from the churches’ own song lists and bulletins; lyrics are never shown. A ▶ time opens the sermon page with the video at that song; a ≈ time is near-certain.</p>
+<ul class="sgx"><li><a href="../s/IR7cO__n0Tk.html">The Glory Jesus Deserves</a><small>Jan 19, 2025 · <a href="../churches/harlem-reformed-church.html">Harlem Reformed Church</a> · <a class="plink" href="../preachers.html#matt-wohlford">Pastor Matt Wohlford</a></small></li></ul>
+<p><a href="../songs.html">← All songs</a></p>
+
+</main>
+<footer> <a class="corr" href="../correction.html" rel="nofollow">Send a correction</a> · <a class="sugg" href="../suggest.html" rel="nofollow">Suggest a feature</a> · <a class="rem" href="../remove.html" rel="nofollow">Request removal</a> · <a class="howto" href="https://reformedsermonarchive.org/how-to.html">How to use this site</a></footer>
+<script src="../scripture-links.js?v=3cb7cfd6" defer></script><script src="../transcript-view.js?v=063db6d7" data-base="../transcripts/c/" data-ext=".json.gz" defer></script>
+<script src="../confession-links.js?v=5d7cf356" data-conf="../confessions.html" defer></script>
+<script>(function(){var H='#toggle-goatcounter';function show(m,ok){var d=document.createElement('div');d.setAttribute('role','status');d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:2147483647;box-sizing:border-box;padding:18px 60px 18px 16px;color:#fff;background:'+(ok?'#14532d':'#7f1d1d')+';font:600 20px/1.35 -apple-system,system-ui,Helvetica,Arial,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.35)';var t=document.createElement('span');t.textContent=m;d.appendChild(t);var p=location.pathname.split('/')[1];if(p){var a=document.createElement('a');a.href='/'+p+'/counting.html';a.textContent=' Check status';a.style.cssText='color:#fff;text-decoration:underline;font-weight:600;white-space:nowrap';d.appendChild(a);}var b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label','Close');b.style.cssText='position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;border-radius:22px;background:rgba(255,255,255,.25);color:#fff;font:700 28px/1 -apple-system,system-ui,sans-serif;cursor:pointer';b.onclick=function(){d.parentNode&&d.parentNode.removeChild(d)};d.appendChild(b);(document.body||document.documentElement).appendChild(d);}function run(){if(location.hash!==H)return;var r;try{if(localStorage.getItem('skipgc')==='t'){localStorage.removeItem('skipgc');r=1}else{localStorage.setItem('skipgc','t');r=0}}catch(e){r=-1}show(r===0?'Your visits are NOT counted on this browser (both sermon sites).':r===1?'Your visits ARE counted again on this browser.':'This browser would not let the site save the setting (private browsing?). Use the status page instead.',r===0);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}run();window.addEventListener('hashchange',run);})();</script><script data-goatcounter="https://harvestsermons.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<!--plinks--><script src="../preacher-links.js" defer></script>
+</body>
+</html>
