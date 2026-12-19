@@ -54,5 +54,7 @@ Pastor Jonathon VanderWall</p>
 <!--txopen--><script>/* #transcript (the home page Transcript badge links here): open this page's transcript box (caption, audio or podcast) and load it. */
 (function(){function openTx(){if(location.hash!=='#transcript')return;var d=document.querySelector('details.tx');if(!d)return;if(!d.open)d.open=true;if(!d.getAttribute('data-filled')&&!d.getAttribute('data-busy')&&!(d.querySelector('.txbody')||{textContent:''}).textContent.trim())d.dispatchEvent(new Event('toggle'));}
 if(document.readyState==='complete')setTimeout(openTx,0);else window.addEventListener('load',function(){setTimeout(openTx,0);});window.addEventListener('hashchange',openTx);})();</script><!--/txopen-->
+<!-- rsa-bsb-popup --><script src="/bible/rsa-bsb-popup.js" defer></script><!-- /rsa-bsb-popup -->
+<!-- rsa-stay-metrics --><script>(function(){try{if(localStorage.getItem('skipgc')==='t')return;}catch(e){}var t=0,M=[[30,'30s'],[120,'2m'],[300,'5m+']],i=setInterval(function(){if(document.visibilityState!=='visible')return;t++;while(M.length&&t>=M[0][0]){var l=M.shift()[1];try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'/stay/'+l,title:'Active stay '+l,event:true});}catch(e){}}if(!M.length)clearInterval(i);},1000);})();</script><!-- /rsa-stay-metrics -->
 </body>
 </html>
