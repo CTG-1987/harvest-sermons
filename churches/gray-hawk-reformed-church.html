@@ -119,6 +119,11 @@ btn.addEventListener('click',function(){if(dlg.showModal){dlg.showModal();}else{
 dlg.addEventListener('click',function(e){if(e.target===dlg){dlg.close?dlg.close():dlg.removeAttribute('open');}});
 var x=dlg.querySelector('.x');if(x)x.addEventListener('click',function(){dlg.close?dlg.close():dlg.removeAttribute('open');});
 function fallback(t){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(a);return ok;}
+// "Link your church" (?open-embed=1 or #add-to-website): open the embed modal on page load.
+try{var _oe=false;try{_oe=new URLSearchParams(location.search).get('open-embed')==='1';}catch(e){}
+if(!_oe&&location.hash==='#add-to-website')_oe=true;
+if(_oe){var _open=function(){try{btn.click();}catch(e){}};if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',_open);}else{_open();}
+ try{var _u=new URL(location.href);if(_u.searchParams.has('open-embed')){_u.searchParams.delete('open-embed');history.replaceState(null,'',_u.pathname+_u.search+(_u.hash==='#add-to-website'?'':_u.hash));}}catch(e){}}}catch(e){}
 dlg.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){
  var f=document.getElementById(b.getAttribute('data-for')),t=f.value;f.focus();f.select();
  var done=function(){if(b.textContent!=='Copied!'){b.setAttribute('data-o',b.textContent);}b.textContent='Copied!';clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=b.getAttribute('data-o')||'Copy';},1800);};
