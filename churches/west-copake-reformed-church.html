@@ -172,6 +172,44 @@ window.PSV=function(){var inc=document.getElementById('incl'),o=ROWS.filter(func
 if(typeof draw==='function'){var _d=draw;draw=function(){_d.apply(this,arguments);window.PSR&&window.PSR();};}
 
 (function(){
+/* HS-129: A to Z sorted by last name */
+/* HS-129: sort pastor/author lists by last name; displayed names stay unchanged. */
+function lastNameSortKey(rawName) {
+  var orig = String(rawName == null ? "" : rawName).replace(/\s+/g, " ").trim();
+  var s = orig;
+  var prev;
+  // 1. trailing parentheticals, e.g. "(1616-1683)", "(Guest)", "(2,692)"
+  do { prev = s; s = s.replace(/\s*\([^()]*\)\s*$/, "").trim(); } while (s !== prev);
+  // 3a. trailing suffixes/credentials (after comma or space)
+  var SUF = "(?:jr|sr|ii|iii|iv|ph\\.?\\s?d|d\\.?\\s?min|m\\.?\\s?div|th\\.?\\s?m|d\\.?\\s?d)\\.?";
+  var sufRe = new RegExp("(?:\\s*,\\s*|\\s+)" + SUF + "$", "i");
+  do { prev = s; s = s.replace(sufRe, "").replace(/[\s,]+$/, "").trim(); } while (s !== prev);
+  // 2. leading titles/prefixes
+  var preRe = /^(?:(?:pastor|pastors|rev|reverend|dr|mr|mrs|ms|prof|elder|deacon|brother|br|guest|seminarian)\.?\s+|(?:rev|dr|mr|mrs|ms|prof|br)\.\s*)/i;
+  do { prev = s; s = s.replace(preRe, "").trim(); } while (s !== prev && s.split(" ").length > 1);
+  var norm = s.toLowerCase().replace(/[\s,]+$/, "").trim();
+  // a remaining comma separates co-speakers/co-authors: sort by the first person listed
+  if (s.indexOf(",") > 0) s = s.slice(0, s.indexOf(",")).trim();
+  norm = s.toLowerCase().replace(/[\s,]+$/, "").trim();
+  // 5. generic / non-person entries go last
+  var GEN = /^(?:unknown(?: speaker| preacher| author)?|various(?: speakers| authors)?|guest(?: speaker| minister| preacher)?|chapel library|staff|anonymous|an[oó]nimo|preacher not listed|speaker not listed|unlisted.*|not listed|scripture|)$/;
+  if (GEN.test(norm) || GEN.test(orig.toLowerCase()) || /^[\d\s.,#-]+$/.test(orig)) return "\uffff|" + orig.toLowerCase();
+  var toks = norm.replace(/,/g, " ").split(/\s+/).filter(Boolean);
+  if (!toks.length) return "\uffff|" + orig.toLowerCase();
+  // 4. particles immediately before the last word belong to the surname
+  var PART = {"van":1,"vander":1,"de":1,"den":1,"der":1,"ten":1,"ter":1,"te":1,"le":1,"la":1,"du":1,"st.":1,"st":1,"mac":1,"mc":1,"o'":1,"\u00e0":1};
+  var i = toks.length - 1;
+  while (i > 1 && PART[toks[i - 1]]) i--;
+  if (i === 1 && PART[toks[0]]) i = 0;
+  var surname = toks.slice(i).join(" ");
+  return surname + "|" + norm;
+}
+function compareLastName(a, b) {
+  var ka = lastNameSortKey(a), kb = lastNameSortKey(b);
+  var ea = ka.charAt(0) === "\uffff", eb = kb.charAt(0) === "\uffff";
+  if (ea !== eb) return ea ? 1 : -1;
+  return ka.localeCompare(kb, undefined, {sensitivity: "base"}) || String(a).localeCompare(String(b), undefined, {sensitivity: "base"});
+}
 var sel=document.getElementById('sortsel-prelist'),box=document.getElementById('prelist');
 if(!sel||!box)return;
 var PK=true;
@@ -181,7 +219,7 @@ function ord(e){return +(e.getAttribute('data-ord')||0);}
 function want(){try{return new URLSearchParams(location.search).get('sort')!=='count';}catch(e){return true;}}
 function apply(save){
   var az=sel.value==='az',items=[].slice.call(box.children).filter(function(e){return e.hasAttribute('data-name');});
-  items.sort(function(a,b){if(az){var x=key(a),y=key(b);if(x<y)return -1;if(x>y)return 1;}return ord(a)-ord(b);});
+  items.sort(function(a,b){if(az){if(PK){var c=compareLastName(a.getAttribute('data-name')||'',b.getAttribute('data-name')||'');if(c)return c;}else{var x=key(a),y=key(b);if(x<y)return -1;if(x>y)return 1;}}return ord(a)-ord(b);});
   items.forEach(function(e){box.appendChild(e);});
   if(save){try{var u=new URL(location.href);if(az)u.searchParams.delete('sort');else u.searchParams.set('sort','count');history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}}
 }
